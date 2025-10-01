@@ -77,6 +77,12 @@ protected:
         const surfaceScalarField& phi_;
 
 
+        Switch  steadyFlow_;
+
+        // - Switch indicating whether the flow/turb is changing
+        Switch  speciesCoupled_;
+
+        autoPtr<volScalarField::Internal>  SYact_;
 public:
 
     //- Runtime type information
@@ -137,6 +143,21 @@ public:
         //- Solve population balance equation
         virtual void solve() = 0;
 
+        const Switch& steadyFlow() const
+        {
+            return steadyFlow_;
+        }
+
+        //- Solve population balance equation
+        const Switch& speciesCoupled() const
+        {
+            return speciesCoupled_;
+        }
+
+        const volScalarField::Internal& SYact() const
+        {
+            return SYact_();
+        }
 
     // regIOobject functions
 

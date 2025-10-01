@@ -5,7 +5,7 @@
     \\  /    A nd           | OpenQBMM - www.openqbmm.org
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
-    Copyright (C) 2015-2025 Alberto Passalacqua
+    Copyright (C) 2015-2023 Alberto Passalacqua
 -------------------------------------------------------------------------------
 License
     This file is derivative work of OpenFOAM.
@@ -35,7 +35,8 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::velocityQuadratureNode
     const word& distributionName,
     const fvMesh& mesh,
     const dimensionSet& weightDimensions,
-    const PtrList<dimensionSet>& abscissaeDimensions
+    const PtrList<dimensionSet>& abscissaeDimensions,
+    const scalar sizeRef
 )
 :
     quadratureNode<scalarType, vectorType>
@@ -44,7 +45,8 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::velocityQuadratureNode
         distributionName,
         mesh,
         weightDimensions,
-        abscissaeDimensions
+        abscissaeDimensions,
+        sizeRef
     ),
     velocityAbscissae_(createVelocityAbscissae(this->weight_))
 {}
@@ -58,6 +60,7 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::velocityQuadratureNode
     const fvMesh& mesh,
     const dimensionSet& weightDimensions,
     const PtrList<dimensionSet>& abscissaeDimensions,
+    const scalar sizeRef,
     const wordList& boundaryTypes
 )
 :
@@ -68,6 +71,7 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::velocityQuadratureNode
         mesh,
         weightDimensions,
         abscissaeDimensions,
+        sizeRef,
         boundaryTypes
     ),
     velocityAbscissae_(createVelocityAbscissae(this->weight_, boundaryTypes))
@@ -81,13 +85,13 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::
 {}
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
-/*
+
 template<class scalarType, class vectorType>
 Foam::tmp<vectorType>
 Foam::velocityQuadratureNode<scalarType, vectorType>::createVelocityAbscissae
 (
     const scalarType& weight,
-    const bool boundary
+    const wordList& boundaryTypes
 ) const
 {
     const fvMesh& mesh = weight.mesh();
@@ -110,10 +114,11 @@ Foam::velocityQuadratureNode<scalarType, vectorType>::createVelocityAbscissae
                 "zeroVelocityAbscissa",
                 dimVelocity,
                 Zero
-            )
+            ),
+            boundaryTypes
         )
     );
-}*/
+}
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 

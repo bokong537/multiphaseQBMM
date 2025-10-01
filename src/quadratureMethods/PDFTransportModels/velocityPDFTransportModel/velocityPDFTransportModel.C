@@ -63,6 +63,7 @@ Foam::PDFTransportModels::velocityPDFTransportModel::~velocityPDFTransportModel(
 void Foam::PDFTransportModels::velocityPDFTransportModel::solve()
 {
     momentAdvection_().update();
+    this->subModelsPreUpdate();
 
     // Solve moment transport equations
     updateImplicitMomentSource();

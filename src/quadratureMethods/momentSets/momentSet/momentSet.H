@@ -129,10 +129,10 @@ public:
         inline const labelListList& momentOrders() const;
 
         //- Return the number of dimensions of the NDF
-        inline label nDimensions() const;
+        inline  label nDimensions() const;
 
         //- Return the number of moments
-        inline label nMoments() const;
+        inline  label nMoments() const;
 
         //- Resizes moment set
         void resize(const label newSize);

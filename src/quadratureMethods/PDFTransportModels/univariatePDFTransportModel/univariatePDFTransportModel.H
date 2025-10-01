@@ -72,6 +72,7 @@ protected:
 
     // Protected member functions
 
+        virtual void subModelsPreUpdate() = 0;
 
         //- Calculate implicit source terms
         virtual tmp<fvScalarMatrix> implicitMomentSource
@@ -89,6 +90,7 @@ protected:
         virtual bool solveMomentOde() const = 0;
 
 
+        virtual void checkCorrectMoments() = 0; 
 public:
 
     // Constructors

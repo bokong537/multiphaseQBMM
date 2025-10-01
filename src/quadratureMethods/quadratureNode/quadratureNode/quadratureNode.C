@@ -38,7 +38,8 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
     const word& distributionName,
     const fvMesh& mesh,
     const dimensionSet& weightDimensions,
-    const PtrList<dimensionSet>& abscissaeDimensions
+    const PtrList<dimensionSet>& abscissaeDimensions,
+    const scalar sizeRef
 )
 :
     name_(IOobject::groupName(name, distributionName)),
@@ -66,7 +67,8 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
     sizeIndex_(-1),
     lengthBased_(false),
     massBased_(false),
-    useVolumeFraction_(false)
+    useVolumeFraction_(false),
+    sizeRef_(sizeRef)
 {
     if (weightDimensions == dimless)
     {
@@ -111,6 +113,13 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
                     if (mesh.foundObject<volScalarField>(rhoName))
                     {
                         rhoPtr_ = &mesh.lookupObject<volScalarField>(rhoName);
+                        if(!rhoPtr_)
+                        {
+                            FatalErrorInFunction << rhoName 
+                                << " not found!!!"
+                                << "Foam::quadratureNode<scalarType, vectorType>::quadratureNode()" 
+                                << abort(FatalError);
+                        }
                     }
                 }
             }
@@ -157,6 +166,7 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
     const fvMesh& mesh,
     const dimensionSet& weightDimensions,
     const PtrList<dimensionSet>& abscissaeDimensions,
+    const scalar sizeRef,
     const wordList& boundaryTypes
 )
 :
@@ -186,7 +196,8 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
     sizeIndex_(-1),
     lengthBased_(false),
     massBased_(false),
-    useVolumeFraction_(false)
+    useVolumeFraction_(false),
+    sizeRef_(sizeRef)
 {
     if (weightDimensions == dimless)
     {
@@ -237,8 +248,15 @@ Foam::quadratureNode<scalarType, vectorType>::quadratureNode
                     if (mesh.foundObject<volScalarField>(rhoName))
                     {
                         rhoPtr_ = &mesh.lookupObject<volScalarField>(rhoName);
+                        if(!rhoPtr_)
+                        {
+                            FatalErrorInFunction << rhoName 
+                                << " not found!!!"
+                                << "Foam::quadratureNode<scalarType, vectorType>::quadratureNode()" 
+                                << abort(FatalError);
+                         }
                     }
-                }
+                   }
             }
         }
     }
@@ -321,17 +339,16 @@ Foam::quadratureNode<scalarType, vectorType>::d
         );
     }
 
-    if (lengthBased_)
+    if (massBased_)
     {
-        return abscissa;
+        if (rhoPtr_)
+            return cbrt(abscissa*sizeRef_/(*rhoPtr_));
+        else
+    	    return cbrt(abscissa*sizeRef_);
+        
     }
 
-    if (massBased_ && rhoPtr_)
-    {
-        return cbrt(abscissa*6.0/(Foam::constant::mathematical::pi*(*rhoPtr_)));
-    }
-
-    return cbrt(abscissa*6.0/Foam::constant::mathematical::pi);
+    return abscissa*sizeRef_;
 }
 
 
@@ -342,25 +359,53 @@ Foam::scalar Foam::quadratureNode<scalarType, vectorType>::d
     const scalar& abscissa
 ) const
 {
-    if (sizeIndex_ == -1)
+    if (massBased_)
     {
-        return 0.0;
+        if (rhoPtr_)
+            return cbrt(abscissa*sizeRef_/(*rhoPtr_)[celli]);
+        else
+        {
+            word rhoName = IOobject::groupName("thermo:rho", name_);
+            FatalErrorInFunction << rhoName 
+            << " not found!!!"
+            << "Foam::quadratureNode<scalarType, vectorType>::d (const volScalarField& abscissa)" 
+            << abort(FatalError);
+        }
     }
 
-    if (lengthBased_)
-    {
-        return abscissa;
-    }
+    return abscissa*sizeRef_;
 
-    if (massBased_ && rhoPtr_)
-    {
-        return cbrt
-        (
-            abscissa*6.0/(Foam::constant::mathematical::pi*(*rhoPtr_)[celli])
-        );
-    }
+}
 
-    return cbrt(abscissa*6.0/Foam::constant::mathematical::pi);
+
+template<class scalarType, class vectorType>
+Foam::tmp<Foam::volScalarField>
+Foam::quadratureNode<scalarType, vectorType>::d
+(
+    const volScalarField& abscissa,
+    const volScalarField& rho
+) const
+{
+    return cbrt(abscissa*sizeRef_/rho);
+ }
+
+template<class scalarType, class vectorType>
+Foam::scalar Foam::quadratureNode<scalarType, vectorType>::d
+(
+    const scalar& abscissa
+) const
+{
+    return abscissa*sizeRef_;
+}
+
+template<class scalarType, class vectorType>
+Foam::scalar Foam::quadratureNode<scalarType, vectorType>::d
+(
+    const scalar& abscissa,
+    const scalar& rho
+) const
+{
+    return cbrt(abscissa*sizeRef_/rho);
 }
 
 
@@ -382,11 +427,11 @@ Foam::quadratureNode<scalarType, vectorType>::numberDensity
 
     if (massBased_ && rhoPtr_)
     {
-        v = abscissa/(*rhoPtr_);
+        v = abscissa*sizeRef_/(*rhoPtr_);
     }
     else if (lengthBased_)
     {
-        v = pow3(abscissa);
+        v = pow3(abscissa*sizeRef_);
     }
     else
     {
@@ -416,11 +461,11 @@ Foam::scalar Foam::quadratureNode<scalarType, vectorType>::numberDensity
 
     if (massBased_ && rhoPtr_)
     {
-        v = max(v, abscissa/(*rhoPtr_)[celli]);
+        v = max(v, abscissa*sizeRef_/(*rhoPtr_)[celli]);
     }
     else if (lengthBased_)
     {
-        v = max(v, pow3(abscissa));
+        v = max(v, pow3(abscissa*sizeRef_));
     }
     else
     {

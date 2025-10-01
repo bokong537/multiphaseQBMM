@@ -77,6 +77,7 @@ Foam::populationBalanceSubModels::growthModels::nonLinearEvaporation::Kg
 (
     const scalar& d,
     const bool lengthBased,
+    const label celli,
     const label environment
 ) const
 {

@@ -89,6 +89,17 @@ Foam::PDFTransportModels::mixingModels::turbulentMixing::~turbulentMixing()
 
 
 // * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * * //
+void Foam::PDFTransportModels::mixingModels::turbulentMixing
+::subModelsPreUpdate()
+{
+    return;
+}
+
+void Foam::PDFTransportModels::mixingModels::turbulentMixing
+::checkCorrectMoments()
+{
+    return;
+}
 
 
 void Foam::PDFTransportModels::mixingModels::turbulentMixing

@@ -84,6 +84,17 @@ Foam::PDFTransportModels::populationBalanceModels::velocityPopulationBalance
 
 
 // * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * * //
+void
+Foam::PDFTransportModels::populationBalanceModels::velocityPopulationBalance
+::subModelsPreUpdate()
+{
+
+    if (collision_)
+    {
+        collisionKernel_->preUpdate();
+    }
+
+}
 
 void
 Foam::PDFTransportModels::populationBalanceModels::velocityPopulationBalance

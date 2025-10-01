@@ -85,7 +85,8 @@ public:
             const word& distributionName,
             const fvMesh& mesh,
             const dimensionSet& weightDimensions,
-            const PtrList<dimensionSet>& abscissaDimensions
+            const PtrList<dimensionSet>& abscissaDimensions,
+            const scalar sizeRef
         );
 
         //- Construct from name, number of secondary nodes, mesh and dimensions
@@ -96,6 +97,7 @@ public:
             const fvMesh& mesh,
             const dimensionSet& weightDimensions,
             const PtrList<dimensionSet>& abscissaDimensions,
+            const scalar sizeRef,
             const wordList& boundaryTypes
         );
 
@@ -110,6 +112,7 @@ public:
             const fvMesh& mesh_;
             const dimensionSet& weightDimensions_;
             const PtrList<dimensionSet>& abscissaeDimensions_;
+            const scalar sizeRef_;
             const wordList& boundaryTypes_;
 
         public:
@@ -120,6 +123,7 @@ public:
                 const fvMesh& mesh,
                 const dimensionSet& weightDimensions,
                 const PtrList<dimensionSet>& abscissaeDimensions,
+                const scalar sizeRef,
                 const wordList& boundaryTypes
             )
             :
@@ -127,6 +131,7 @@ public:
                 mesh_(mesh),
                 weightDimensions_(weightDimensions),
                 abscissaeDimensions_(abscissaeDimensions),
+                sizeRef_(sizeRef),
                 boundaryTypes_(boundaryTypes)
             {}
 
@@ -147,6 +152,7 @@ public:
                         mesh_,
                         weightDimensions_,
                         abscissaeDimensions_,
+                        sizeRef_,
                         boundaryTypes_
                     )
                 );

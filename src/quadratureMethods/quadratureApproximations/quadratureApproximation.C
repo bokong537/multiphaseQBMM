@@ -82,7 +82,8 @@ quadratureApproximation
     nDimensions_(moments_[0].cmptOrders().size()),
     nMoments_(moments_.size()),
     supports_(supports),
-    momentFieldInverter_()
+    momentFieldInverter_(),
+    sizeRef_(lookupOrDefault<scalar>("sizeRef",1.0))
 {
     forAll(nodeIndexes_, nodei)
     {
@@ -131,6 +132,7 @@ quadratureApproximation
             velocityIndexes
         );
 
+    Info << "Quadrature Node SizeRef Value is " << sizeRef_ << endl; 
     // Allocating nodes
     nodes_ = autoPtr<mappedPtrList<nodeType>>
     (
@@ -143,6 +145,7 @@ quadratureApproximation
                 mesh_,
                 moments_[0].dimensions(),
                 abscissaeDimensions,
+                sizeRef_,
                 moments_[0].boundaryField().types()
             )
         )
@@ -207,7 +210,8 @@ quadratureApproximation
     nDimensions_(mFieldSet.nDimensions()),
     nMoments_(mFieldSet.size()),
     supports_(mFieldSet.supports()),
-    momentFieldInverter_()
+    momentFieldInverter_(),
+    sizeRef_(lookupOrDefault<scalar>("sizeRef",1.0))
 {
     forAll(nodeIndexes_, nodei)
     {
@@ -265,6 +269,7 @@ quadratureApproximation
             nodeIndexes_,
             velocityIndexes
         );
+    Info << "Quadrature Node SizeRef Value is " << sizeRef_ << endl; 
 
     // Allocating nodes
     nodes_ = autoPtr<mappedPtrList<nodeType>>
@@ -278,6 +283,7 @@ quadratureApproximation
                 mesh_,
                 moments_[0].dimensions(),
                 abscissaeDimensions,
+                sizeRef_,
                 moments_[0].boundaryField().types()
             )
         )

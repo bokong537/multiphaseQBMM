@@ -120,4 +120,12 @@ Foam::quadratureNode<scalarType, vectorType>::velocityAbscissae()
     return const_cast<vectorType&>(velocityAbscissaeType::null());
 }
 
+
+template<class scalarType, class vectorType>
+const Foam::scalar&
+Foam::quadratureNode<scalarType, vectorType>::sizeRef() const
+{
+    return sizeRef_;
+}
+
 // ************************************************************************* //

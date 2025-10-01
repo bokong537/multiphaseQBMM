@@ -146,6 +146,8 @@ public:
     // Member Functions
 
         // Access
+            //- Return the number of moments
+            inline  label nMoments() const;
 
             //- Return the dimensionality of the distribution
             inline label nDimensions() const;

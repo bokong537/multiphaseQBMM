@@ -160,7 +160,8 @@ Foam::velocityMomentAdvection::velocityMomentAdvection
                 name_,
                 moments_(0).mesh(),
                 moments_(0).dimensions(),
-                abscissaeDimensions
+                abscissaeDimensions,
+                quadrature.sizeRef()
             )
         );
 
@@ -173,7 +174,8 @@ Foam::velocityMomentAdvection::velocityMomentAdvection
                 name_,
                 moments_(0).mesh(),
                 moments_(0).dimensions(),
-                abscissaeDimensions
+                abscissaeDimensions,
+                quadrature.sizeRef()
             )
         );
     }

@@ -117,6 +117,10 @@ public:
     // Member Functions
 
         //- Nucleation rate
+        virtual void preUpdate()
+        {
+            return;
+        }
         virtual scalar nucleationSource
         (
             const label& momentOrder,

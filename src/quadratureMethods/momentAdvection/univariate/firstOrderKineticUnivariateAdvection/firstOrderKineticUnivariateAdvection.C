@@ -122,7 +122,8 @@ Foam::univariateAdvection::firstOrderKinetic::firstOrderKinetic
                 name_,
                 moments_(0).mesh(),
                 moments_(0).dimensions(),
-                abscissaDimensions
+                abscissaDimensions,
+                quadrature.sizeRef()
             )
         );
 
@@ -135,7 +136,8 @@ Foam::univariateAdvection::firstOrderKinetic::firstOrderKinetic
                 name_,
                 moments_(0).mesh(),
                 moments_(0).dimensions(),
-                abscissaDimensions
+                abscissaDimensions,
+                quadrature.sizeRef()
             )
         );
 
@@ -148,7 +150,8 @@ Foam::univariateAdvection::firstOrderKinetic::firstOrderKinetic
                 name_,
                 moments_(0).mesh(),
                 moments_(0).dimensions(),
-                abscissaDimensions
+                abscissaDimensions,
+                quadrature.sizeRef()
             )
         );
     }

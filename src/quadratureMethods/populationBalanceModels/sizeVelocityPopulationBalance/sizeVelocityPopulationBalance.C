@@ -127,6 +127,20 @@ Foam::PDFTransportModels::populationBalanceModels::sizeVelocityPopulationBalance
 
 // * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * * //
 
+void
+Foam::PDFTransportModels::populationBalanceModels::sizeVelocityPopulationBalance
+::subModelsPreUpdate()
+{
+    if (aggregation_)
+    {
+        aggregationKernel_->preUpdate();
+    }
+
+    if (breakup_)
+    {
+        breakupKernel_->preUpdate();
+    }
+}
 Foam::tmp<Foam::fvScalarMatrix>
 Foam::PDFTransportModels::populationBalanceModels::sizeVelocityPopulationBalance
 ::implicitMomentSource

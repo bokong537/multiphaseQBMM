@@ -39,6 +39,13 @@ Foam::label Foam::momentFieldSet<momentType, nodeType>::nDimensions() const
     return nDimensions_;
 }
 
+
+template <class momentType, class nodeType>
+Foam::label Foam::momentFieldSet<momentType, nodeType>::nMoments() const
+{
+    return nMoments_;
+}
+
 template <class momentType, class nodeType>
 const Foam::wordList& Foam::momentFieldSet<momentType, nodeType>::supports() const
 {

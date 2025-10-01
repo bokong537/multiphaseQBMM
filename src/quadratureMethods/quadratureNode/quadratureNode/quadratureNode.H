@@ -104,7 +104,9 @@ protected:
         //- Bool to indicate if weights are volume fractions
         bool useVolumeFraction_;
 
-
+        // reference scalar for scale size abscissae_ 
+        const scalar  sizeRef_; 
+        
 public:
 
     // Constructors
@@ -119,6 +121,7 @@ public:
             const fvMesh& mesh,
             const dimensionSet& weightDimensions,
             const PtrList<dimensionSet>& abscissaeDimensions,
+            const scalar sizeRef,
             const wordList& boundaryTypes
         );
 
@@ -129,7 +132,8 @@ public:
             const word& distributionName,
             const fvMesh& mesh,
             const dimensionSet& weightDimensions,
-            const PtrList<dimensionSet>& abscissaeDimensions
+            const PtrList<dimensionSet>& abscissaeDimensions,
+            const scalar sizeRef
         );
 
         //- Return clone
@@ -143,6 +147,7 @@ public:
             const fvMesh& mesh_;
             const dimensionSet& weightDimensions_;
             const PtrList<dimensionSet>& abscissaeDimensions_;
+            const scalar sizeRef_;
             const wordList& boundaryTypes_;
 
         public:
@@ -153,6 +158,7 @@ public:
                 const fvMesh& mesh,
                 const dimensionSet& weightDimensions,
                 const PtrList<dimensionSet>& abscissaeDimensions,
+                const scalar sizeRef,
                 const wordList& boundaryTypes
             )
             :
@@ -160,6 +166,7 @@ public:
                 mesh_(mesh),
                 weightDimensions_(weightDimensions),
                 abscissaeDimensions_(abscissaeDimensions),
+                sizeRef_(sizeRef),
                 boundaryTypes_(boundaryTypes)
             {}
 
@@ -180,6 +187,7 @@ public:
                         mesh_,
                         weightDimensions_,
                         abscissaeDimensions_,
+                        sizeRef_,
                         boundaryTypes_
                     )
                 );
@@ -233,11 +241,18 @@ public:
 
             //- Return the diameter given an abscissa
             tmp<volScalarField> d(const volScalarField& abscissa) const;
+            tmp<volScalarField> d
+            (
+                const volScalarField& abscissa,
+                const volScalarField& rho
+            ) const;
 
             //- Return the diameter given a cell index and an abscissa
             scalar d(const label celli, const scalar& abscissa) const;
 
+            scalar d(const scalar& abscissa,const scalar& rho) const;
             //- Return the number density field given a node weight and
+            scalar d(const scalar& abscissa) const;
             //  abscissa
             tmp<volScalarField> numberDensity
             (
@@ -253,6 +268,7 @@ public:
                 const scalar& weight, 
                 const scalar& abscissa
             ) const;
+            const scalar& sizeRef() const;
 };
 
 

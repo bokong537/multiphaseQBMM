@@ -113,6 +113,7 @@ class sizeVelocityPopulationBalance
 //         virtual void updateCellMomentSource(const label celli);
 
         //- Calculate implicit source terms
+        virtual void subModelsPreUpdate();
         virtual tmp<fvScalarMatrix> implicitMomentSource
         (
             const volVelocityMoment& moment

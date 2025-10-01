@@ -77,6 +77,7 @@ Foam::populationBalanceSubModels::growthModels::diffusionControlledGrowth
 (
     const scalar& abscissa,
     const bool lengthBased,
+    const label celli,
     const label environment
 ) const
 {

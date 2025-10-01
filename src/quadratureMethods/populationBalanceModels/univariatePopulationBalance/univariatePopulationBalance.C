@@ -131,6 +131,10 @@ Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
 
 // * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * * //
 
+void
+Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
+::updateCellMomentSource(const label)
+{}
 Foam::tmp<Foam::fvScalarMatrix>
 Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
 ::implicitMomentSource
@@ -144,8 +148,26 @@ Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
 
 void
 Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
-::updateCellMomentSource(const label)
-{}
+::subModelsPreUpdate()
+{
+    if(! steadyFlow())
+    {
+        if (aggregation_)
+        {
+            aggregationKernel_->preUpdate();
+        }
+
+        if (breakup_)
+        {
+            breakupKernel_->preUpdate();
+        }
+                
+        if (growth_)
+        {
+            growthModel_->preUpdate();
+        }
+    }
+}
 
 
 Foam::scalar
@@ -218,6 +240,9 @@ Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
     return 0.0;
 }
 
+void Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance
+::checkCorrectMoments()
+{}
 
 bool
 Foam::PDFTransportModels::populationBalanceModels::univariatePopulationBalance

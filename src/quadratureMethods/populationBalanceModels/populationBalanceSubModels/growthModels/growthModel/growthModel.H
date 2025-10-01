@@ -127,10 +127,15 @@ public:
     // Member Functions
 
         //- Growth model
+        virtual void preUpdate()
+        {
+            return;
+        }
         virtual scalar Kg
         (
             const scalar& abscissa,
             const bool lengthBased,
+            const label celli,
             const label environment = 0
         ) const = 0;
 

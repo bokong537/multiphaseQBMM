@@ -118,6 +118,7 @@ class univariatePopulationBalance
     // Private member functions
 
         //- Calculate implicit source terms
+        virtual void subModelsPreUpdate();
         virtual tmp<fvScalarMatrix> implicitMomentSource
         (
             const volScalarMoment& moment
@@ -144,6 +145,7 @@ class univariatePopulationBalance
             const label environment
         );
 
+        virtual void checkCorrectMoments();
 
 public:
 

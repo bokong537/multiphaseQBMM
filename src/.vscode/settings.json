@@ -1,0 +1,21 @@
+{
+    "files.associations": {
+        "quadratureNode.C": "cpp",
+        "velocityQuadratureNode.C": "cpp",
+        "momentSet.C": "cpp",
+        "monoKineticQuadratureApproximation.C": "cpp",
+        "surfaceVelocityNode.C": "cpp",
+        "velocityMomentAdvection.C": "cpp",
+        "sizeDepSlipVelocityUnivariateAdvection.C": "cpp",
+        "univariateMomentAdvection.C": "cpp",
+        "firstOrderKineticUnivariateAdvection.C": "cpp",
+        "mixingModel.C": "cpp",
+        "noMixing.C": "cpp",
+        "turbulentMixing.C": "cpp",
+        "univariatePDFTransportModel.C": "cpp",
+        "PDFTransportModel.C": "cpp",
+        "newMixingModel.C": "cpp",
+        "populationBalanceModel.C": "cpp",
+        "growthModel.C": "cpp"
+    }
+}

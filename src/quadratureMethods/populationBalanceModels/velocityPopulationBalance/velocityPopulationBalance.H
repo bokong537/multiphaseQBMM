@@ -82,6 +82,7 @@ protected:
 
 
     // Private member functions
+        virtual void subModelsPreUpdate();
 
         //- Update implicit collison source terms
         virtual void updateImplicitMomentSource();

@@ -65,7 +65,10 @@ Foam::populationBalanceModel::populationBalanceModel
     (
         phi.mesh().lookupObjectRef<IOdictionary>("populationBalanceProperties")
     ),
-    phi_(phi)
+    phi_(phi),
+    steadyFlow_(dict.lookupOrDefault("steadyFlow", false)),
+    speciesCoupled_(dict.lookup("speciesCoupled")),
+    SYact_()
 {}
 
 

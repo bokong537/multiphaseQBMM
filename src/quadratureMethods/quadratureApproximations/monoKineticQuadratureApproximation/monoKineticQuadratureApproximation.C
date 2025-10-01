@@ -187,7 +187,8 @@ Foam::monoKineticQuadratureApproximation::monoKineticQuadratureApproximation
                 name_,
                 mesh_,
                 moments_[0].dimensions(),
-                abscissaeDimensions
+                abscissaeDimensions,
+                sizeRef_
             )
         );
 
@@ -225,7 +226,8 @@ Foam::monoKineticQuadratureApproximation::monoKineticQuadratureApproximation
                 name_,
                 mesh_,
                 moments_[0].dimensions(),
-                abscissaeDimensions
+                abscissaeDimensions,
+                sizeRef_
             )
         );
 

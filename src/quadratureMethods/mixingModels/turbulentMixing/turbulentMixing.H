@@ -82,6 +82,8 @@ class turbulentMixing
 
     // Private member functions
 
+        virtual void subModelsPreUpdate() ;
+
         //- Calculate implicit source terms
         virtual tmp<fvScalarMatrix> implicitMomentSource
         (
@@ -109,7 +111,7 @@ class turbulentMixing
             const label environment
         );
 
-
+        virtual void checkCorrectMoments() ; 
 
 public:
 

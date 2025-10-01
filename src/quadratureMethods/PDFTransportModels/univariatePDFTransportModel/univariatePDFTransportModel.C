@@ -66,6 +66,7 @@ Foam::PDFTransportModels::univariatePDFTransportModel
 
 void Foam::PDFTransportModels::univariatePDFTransportModel::solve()
 {
+    this->subModelsPreUpdate();
     momentAdvection_().update();
 
     // List of moment transport equations
@@ -94,6 +95,13 @@ void Foam::PDFTransportModels::univariatePDFTransportModel::solve()
         momentEqns[mEqni].relax();
         momentEqns[mEqni].solve();
     }
+    forAll(quadrature_.moments(), momenti)
+    {
+        volScalarMoment& m = quadrature_.moments()[momenti];
+        m.correctBoundaryConditions();
+    }
+
+    this->checkCorrectMoments();
     
     quadrature_.updateQuadrature();
 

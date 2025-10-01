@@ -69,6 +69,8 @@ protected:
         //- Constant reference to the mesh
         const fvMesh& mesh_;
 
+        //- Sub Models preUpdate
+        virtual void subModelsPreUpdate() = 0;
 
 public:
 
@@ -91,6 +93,7 @@ public:
 
 
     // Member Functions
+
 
         //- Solve PDF transport equation
         virtual void solve() = 0;

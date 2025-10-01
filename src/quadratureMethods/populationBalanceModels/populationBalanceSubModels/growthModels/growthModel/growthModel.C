@@ -126,7 +126,7 @@ Foam::populationBalanceSubModels::growthModel::phaseSpaceConvection
             node.numberDensity(celli, node.weight()[celli], bAbscissa);
 
         scalar gSourcei =
-            numberDensity*Kg(d, lengthBased)*sizeOrder
+            numberDensity*Kg(d, lengthBased,celli)*sizeOrder
            *pow(bAbscissa, sizeOrder - 1);
 
         forAll(scalarIndexes, nodei)
@@ -142,7 +142,7 @@ Foam::populationBalanceSubModels::growthModel::phaseSpaceConvection
         gSource += gSourcei;
     }
 
-    return gSource;
+    return gSource/quadrature.sizeRef();
 }
 
 Foam::scalar
@@ -200,7 +200,7 @@ Foam::populationBalanceSubModels::growthModel::phaseSpaceConvection
             node.numberDensity(celli, node.weight()[celli], bAbscissa);
 
         scalar gSourcei =
-            numberDensity*Kg(d, lengthBased)*sizeOrder
+            numberDensity*Kg(d, lengthBased,celli)*sizeOrder
            *pow(bAbscissa, sizeOrder - 1);
 
         forAll(scalarIndexes, nodei)
@@ -229,7 +229,7 @@ Foam::populationBalanceSubModels::growthModel::phaseSpaceConvection
         gSource += gSourcei;
     }
 
-    return gSource;
+    return gSource/quadrature.sizeRef();
 }
 
 

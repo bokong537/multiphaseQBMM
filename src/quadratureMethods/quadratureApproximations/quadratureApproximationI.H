@@ -115,4 +115,11 @@ Foam::quadratureApproximation<momentType, nodeType>::smallM0() const
     return momentFieldInverter_().smallM0();
 }
 
+template <class momentType, class nodeType>
+const scalar&
+Foam::quadratureApproximation<momentType, nodeType>::sizeRef() const
+{
+    return sizeRef_;
+}
+
 // ************************************************************************* //

@@ -109,6 +109,7 @@ protected:
         autoPtr<fieldMomentInversion> momentFieldInverter_;
 
 
+        const scalar sizeRef_;
 public:
 
     //- Default name of the phase properties dictionary
@@ -203,6 +204,7 @@ public:
                 label celli,
                 bool fatalErrorOnFailedRealizabilityTest = true
             );
+            inline const scalar& sizeRef() const ;
 };
 
 

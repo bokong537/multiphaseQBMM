@@ -71,6 +71,7 @@ protected:
         autoPtr<velocityMomentAdvection> momentAdvection_;
 
     // Protected member functions
+        virtual void subModelsPreUpdate() = 0;
 
         //- Update implicit collison source terms
         virtual void updateImplicitMomentSource() = 0;
